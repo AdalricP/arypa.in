@@ -22,15 +22,13 @@
   <div class="site-shell">
     <aside class="sidebar">
       <nav class="section-menu" aria-label="Site sections">
-        <button class="menu-button is-active" type="button" data-tab="about" aria-selected="true">About me</button>
-        <button class="menu-button" type="button" data-tab="reading" aria-selected="false">Readings</button>
+        <button class="menu-button is-active" type="button" data-tab="reading" aria-selected="true">Readings</button>
         <div class="reading-menu">
-          <button class="sub-menu-button" type="button" data-parent="reading" data-subtab="recommendations" aria-selected="false">Recommendations</button>
+          <button class="sub-menu-button is-active" type="button" data-parent="reading" data-subtab="recommendations" aria-selected="true">Recommendations</button>
           <button class="sub-menu-button" type="button" data-parent="reading" data-subtab="technical-reads" aria-selected="false">Technical Reads</button>
         </div>
         <button class="menu-button" type="button" data-tab="blogs" aria-selected="false">Blogs</button>
         <button class="menu-button" type="button" data-tab="essays" aria-selected="false">Essays</button>
-        <a class="menu-link" href="swipelist/">Swipelist</a>
       </nav>
     </aside>
     <main>
@@ -42,13 +40,7 @@
       </div>
     </header>
 
-    <section class="tab-panel is-active" id="about">
-      <h2>About me</h2>
-      <p>hi folks</p>
-      <p>I'm Aryan, 19, an unschooled physicist and computer scientist. Prev entrepreneur-in-residence @ entrepreneur first, iitg dropout, SWE @ zamana and researcher @ UGC DAE CSIR</p>
-    </section>
-
-    <section class="tab-panel" id="reading">
+    <section class="tab-panel is-active" id="reading">
       <div class="sub-tab-panel is-active" id="recommendations" data-parent="reading">
         <h2>Reading</h2>
         <blockquote>“I like to read. And once I read something, I understand it, and once I understand it, I never forget it.”</blockquote>
