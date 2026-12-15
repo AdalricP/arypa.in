@@ -7,6 +7,27 @@ const essayList = document.querySelector(".essay-list");
 const essayReader = document.querySelector("#essay-reader");
 
 const activeSubtabs = { reading: "recommendations" };
+const loadedEssayScripts = new Set();
+
+// Essays with their own styles or scripts (charts, notes): bring those into the inline reader too.
+async function runEssayExtras(source, slug) {
+  source.querySelectorAll("style").forEach((style) => essayReader.prepend(style.cloneNode(true)));
+  for (const old of source.querySelectorAll("script")) {
+    const src = old.getAttribute("src");
+    if (/mathjax/i.test(src || "") || /window\.MathJax\s*=/.test(old.textContent)) continue;
+    const script = document.createElement("script");
+    if (src) {
+      const url = /^(?:[a-z]+:|\/)/i.test(src) ? src : `essays/${slug}/${src}`;
+      if (loadedEssayScripts.has(url)) continue;
+      loadedEssayScripts.add(url);
+      script.src = url;
+      await new Promise((resolve) => { script.onload = script.onerror = resolve; document.body.append(script); });
+    } else {
+      script.textContent = old.textContent;
+      essayReader.append(script);
+    }
+  }
+}
 
 function activateTab(target) {
   tabButtons.forEach((button) => {
@@ -63,6 +84,7 @@ async function showEssay(slug) {
       event.preventDefault();
       showEssayList();
     });
+    await runEssayExtras(source, slug);
     const typeset = () => window.MathJax?.typesetPromise?.([essayReader]);
     if (window.MathJax?.typesetPromise) typeset();
     else window.addEventListener("mathjax-ready", typeset, { once: true });
@@ -133,3 +155,10 @@ fetch("articles.json", { cache: "no-cache" })
     }
   })
   .catch(() => {});
+
+// Direct link to one essay, listed or not: arypa.in/#essay/<slug>
+const linkedEssay = location.hash.match(/^#essay\/([\w-]+)$/);
+if (linkedEssay) {
+  activateTab("essays");
+  showEssay(linkedEssay[1]);
+}
